@@ -912,9 +912,10 @@ body.nav-open{overflow:hidden}
 .services-page .fj-service:nth-of-type(even) .fj-service__media{order:1}
 .services-page .fj-service__heading{margin:0;max-width:12ch;font-family:var(--headline);font-size:clamp(2.6rem,5.1vw,5.6rem);font-weight:640;line-height:.94;letter-spacing:-.055em;text-transform:uppercase}
 .services-page .fj-service__description{max-width:55ch;margin:24px 0 0;color:#555;font-size:1.04rem;line-height:1.65}
-.services-page .fj-service__list{list-style:none;counter-reset:service-num;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px;margin:30px 0 0;padding:0;border-top:1px solid #b5b5b5}
-.services-page .fj-service__list li{display:flex;gap:10px;align-items:center;min-height:48px;padding:9px 0;border-bottom:1px solid #c7c7c7;font-size:.88rem;line-height:1.25}
-.services-page .fj-service__list li::before{counter-increment:service-num;content:counter(service-num);font-size:.78rem;font-weight:700;opacity:.5}
+.services-page .fj-service__list{list-style:none;counter-reset:service-num;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px;margin:30px 0 0;padding:0;}
+.services-page .fj-service__list li{
+  border-bottom:1px solid #c7c7c7;display:flex;gap:10px;align-items:center;min-height:48px;padding:9px 0;font-size:.88rem;line-height:1.25}
+.services-page .fj-service__list li::before{counter-increment:service-num;content:counter(service-num);font-size:.78rem;font-weight:700;color:var(--gold);opacity:1}
 .services-page .fj-service__link{display:inline-flex;align-items:center;justify-content:space-between;width:min(100%,340px);margin-top:30px;padding:12px 0;border-bottom:1px solid #333;color:#161616;text-decoration:none;text-transform:uppercase;font-size:.75rem;font-weight:700;letter-spacing:.14em}
 .services-page .fj-service__link::after{content:'↗';font-size:1.4rem;line-height:1}
 .services-page .fj-service__media{position:relative;height:min(68vh,650px);min-height:420px;overflow:hidden;background:#aaa}
@@ -1065,6 +1066,7 @@ body.nav-open{overflow:hidden}
 <link rel="stylesheet" href="/page-transitions.css">
 <script src="/page-transition-start.js"></script>
 <link rel="stylesheet" href="/vendor/lenis.css">
+<link rel="stylesheet" href="/interior-hero.css">
 </head>
 
 <body>
@@ -1104,7 +1106,7 @@ body.nav-open{overflow:hidden}
   <div class="interior-hero__bg"><img src="/images/interior/kitchen.jpg" alt=""></div>
   <div class="interior-hero__scrim"></div>
   <div class="interior-hero__inner">
-    <div class="interior-hero__heading"><div class="interior-hero__actions"><a class="interior-hero__link" href="#services-list">Explore our services</a></div><h1 class="interior-hero__title">Our<br>Services.</h1></div>
+    <div class="interior-hero__heading"><h1 class="interior-hero__title">Our Services.</h1></div>
     <p class="interior-hero__intro">From exterior painting and repairs to interior renovations and facility remodels, one team coordinates the work from scope to final walkthrough.</p>
   </div>
 </section>
@@ -1146,7 +1148,7 @@ body.nav-open{overflow:hidden}
     <div class="fj-service__content">
       <h3 class="fj-service__heading">Multifamily Exterior Painting</h3>
       <p class="fj-service__description">
-        As an experienced general contractor, we don't just paint — we handle the exterior repairs a property needs first, then prep, prime, and finish coat it, all under one team.
+        We don't just paint — we handle the exterior repairs a property needs first, then prep, prime, and finish coat it, all under one team.
       </p>
       <ul class="fj-service__list">
         <li>Siding</li>
