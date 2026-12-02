@@ -1454,6 +1454,31 @@ body.nav-open{
 }
 </style>
 
+<style>
+/* Home slider: image above a black caption and navigation strip. */
+.hero{display:grid;grid-template-rows:90svh minmax(10svh,auto);height:auto;min-height:100svh;background:#000}
+.hero-bg{position:relative;inset:auto;grid-area:1 / 1;min-height:0;transform:none}
+.hero::after{grid-area:1 / 1;position:relative;inset:auto;background:linear-gradient(to bottom,rgba(0,0,0,.25),transparent 45%)}
+.hero-page-title{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.hero-bottom{position:relative;grid-area:2 / 1;left:auto;right:auto;bottom:auto;display:grid;grid-template-columns:48px minmax(0,1fr) 48px;align-items:center;gap:clamp(16px,3vw,48px);padding:16px clamp(18px,3vw,44px);background:#000;color:#fff}
+.hero-active-copy{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);align-items:center;gap:clamp(20px,4vw,64px);margin:0}
+.hero-active-title{margin:0;font-size:clamp(1.1rem,1.6vw,1.7rem);line-height:1.12;color:#fff}
+.hero-description{margin:0;max-width:60ch;color:#fff;font-size:clamp(.85rem,1vw,1rem);line-height:1.4}
+.hero-arrow{display:grid;place-items:center;width:48px;min-height:48px;padding:0;border:0;border-radius:0;background:transparent;color:#fff;cursor:pointer}
+.hero-arrow svg{width:24px;height:24px}
+.hero-arrow:hover{background:rgba(255,255,255,.1)}
+.hero-arrow:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.hero-progress{position:absolute;top:0;left:0;right:0;height:2px;background:rgba(255,255,255,.18);overflow:hidden}
+.hero-progress__fill{display:block;width:100%;height:100%;background:#fff;transform:scaleX(0);transform-origin:left center}
+@media(max-width:600px){
+  .hero-bottom{grid-template-columns:44px minmax(0,1fr) 44px;gap:10px;padding:16px 10px calc(16px + env(safe-area-inset-bottom,0px))}
+  .hero-active-copy{grid-template-columns:1fr;gap:6px}
+  .hero-active-title{font-size:1.05rem}
+  .hero-description{font-size:.8rem;line-height:1.35}
+  .hero-arrow{width:44px;min-height:48px}
+}
+</style>
+
 <section class="hero" aria-label="Featured projects">
   <div class="hero-bg">
     <figure class="hero-slide is-active" data-slide="0">
@@ -1473,27 +1498,16 @@ body.nav-open{
     </figure>
   </div>
 
-  <div class="hero-copy"><h1 class="hero-title">Multifamily Construction Services</h1></div>
+  <h1 class="hero-page-title">Multifamily Construction Services</h1>
 
-  <div class="hero-bottom">
+  <div class="hero-bottom" role="region" aria-label="Featured project controls">
+    <div class="hero-progress" aria-hidden="true"><span class="hero-progress__fill"></span></div>
+    <button class="hero-arrow hero-arrow--prev" type="button" aria-label="Previous project"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 18L9 12L15 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     <div class="hero-active-copy">
-      <!--<h3 class="hero-active-title">Cortland Wortham</h3>
-      <p class="hero-description">Multifamily construction completed with organized execution and close attention to detail.</p>-->
+      <h2 class="hero-active-title">Cortland Wortham</h2>
+      <p class="hero-description">Multifamily construction completed with organized execution and close attention to detail.</p>
     </div>
-
-    <div class="hero-tabs" role="tablist" aria-label="Choose a featured project">
-      <button class="hero-arrow hero-arrow--prev" type="button" aria-label="Previous project">
-        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 18L9 12L15 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </button>
-      <a class="hero-tab is-active" href="#" role="tab" aria-selected="true" data-index="0"><span class="hero-tab__progress"></span><span class="hero-tab__label">Cortland Wortham</span><svg class="hero-tab__arrow" viewBox="0 0 24 24" fill="none"><path d="M5 12H19M13 6L19 12L13 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-      <a class="hero-tab" href="#" role="tab" aria-selected="false" data-index="1"><span class="hero-tab__progress"></span><span class="hero-tab__label">Cortland River Oaks</span><svg class="hero-tab__arrow" viewBox="0 0 24 24" fill="none"><path d="M5 12H19M13 6L19 12L13 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-      <a class="hero-tab" href="#" role="tab" aria-selected="false" data-index="2"><span class="hero-tab__progress"></span><span class="hero-tab__label">Exterior Painting</span><svg class="hero-tab__arrow" viewBox="0 0 24 24" fill="none"><path d="M5 12H19M13 6L19 12L13 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-      <a class="hero-tab" href="#" role="tab" aria-selected="false" data-index="3"><span class="hero-tab__progress"></span><span class="hero-tab__label">Exterior Improvements</span><svg class="hero-tab__arrow" viewBox="0 0 24 24" fill="none"><path d="M5 12H19M13 6L19 12L13 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-      <a class="hero-tab" href="#" role="tab" aria-selected="false" data-index="4"><span class="hero-tab__progress"></span><span class="hero-tab__label">Residential Remodel</span><svg class="hero-tab__arrow" viewBox="0 0 24 24" fill="none"><path d="M5 12H19M13 6L19 12L13 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-      <button class="hero-arrow hero-arrow--next" type="button" aria-label="Next project">
-        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 6L15 12L9 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </button>
-    </div>
+    <button class="hero-arrow hero-arrow--next" type="button" aria-label="Next project"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 6L15 12L9 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   </div>
 </section>
 
@@ -3396,7 +3410,7 @@ tl.to(".loader-split-logo", {
   ease: "power2.out"
 }, "loaderExit+=.1")
 
-.from(".hero-title", {
+.from(".hero-arrow", {
   y: 55,
   opacity: 0,
   duration: 1.1,
@@ -3410,14 +3424,7 @@ tl.to(".loader-split-logo", {
   duration: .9,
   ease: "expo.out"
 }, "loaderExit+=.62")
-
-.from(".hero-tab", {
-  y: 38,
-  opacity: 0,
-  stagger: .07,
-  duration: .9,
-  ease: "expo.out"
-}, "loaderExit+=.68");
+;
 
 /* ---------- Featured project hero slider ---------- */
 
@@ -3441,25 +3448,12 @@ let heroTimer = null;
 let heroChanging = false;
 let queuedHeroIndex = null;
 
-function startHeroProgress(index){
-  heroTabs.forEach((tab, i) => {
-    const progress = tab.querySelector(".hero-tab__progress");
-    if (!progress) return;
-
-    gsap.killTweensOf(progress);
-    gsap.set(progress, {
-      scaleX: 0,
-      transformOrigin: "left center"
-    });
-
-    if (i === index) {
-      gsap.to(progress, {
-        scaleX: 1,
-        duration: heroDuration,
-        ease: "none"
-      });
-    }
-  });
+function startHeroProgress(){
+  const progress = document.querySelector(".hero-progress__fill");
+  if (!progress) return;
+  gsap.killTweensOf(progress);
+  gsap.set(progress, {scaleX:0, transformOrigin:"left center"});
+  gsap.to(progress, {scaleX:1, duration:heroDuration, ease:"none"});
 }
 
 function scheduleNextHero(){
@@ -3588,7 +3582,7 @@ previousHeroButton?.addEventListener("click", showPreviousHero);
 nextHeroButton?.addEventListener("click", showNextHero);
 
 document.addEventListener("keydown", event => {
-  if (window.innerWidth > 900) return;
+  if (!event.target.closest(".hero")) return;
   if (event.key === "ArrowLeft") showPreviousHero();
   if (event.key === "ArrowRight") showNextHero();
 });
